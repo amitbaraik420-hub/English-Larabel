@@ -5,4 +5,33 @@
             flex-direction: column;
             text-align: center;
          }
+         #cholooo-englis{
+            width: 96%;
+            height: auto;
+            grid-template-columns: repeat(1,1fr);
+            flex-direction: column;
+         }
+         #ffffff{
+            width: 96%;
+            height: auto;
+         }
+       
+      #button-count{
+         width: 96%;
+         height: auto;
+         display: flex;
+         justify-content: center;
+         flex-direction: column;
+      }
+      #my_modal{
+         width: 96%;
+         height: auto;
+      }
+   .amit{
+      margin: 0 auto;
+   }
+   .gravetion{
+      display: none;
+   }
+
 }

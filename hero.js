@@ -71,8 +71,8 @@ fetch(url)
                     <h1 class="font-bold">${vuca.meaning ? vuca.meaning : ' meaning not available'}</h1>
                   
                      <div class="flex justify-between my-[10px]  mx-[3px]">
-                        <button class="btn btn-sm"><i class="fa-solid fa-circle-question"></i></button>
-                        <button class="btn btn-sm"><i class="fa-solid fa-volume-high"></i></button>
+                        <button onclick="showDetails(${vuca.id})" class="btn btn-sm"><i class="fa-solid fa-circle-question"></i></button>
+                        <button onclick="pronounceWord('${vuca.word}')" class="btn btn-sm"><i class="fa-solid fa-volume-high"></i></button>
                     </div>
               
             </div>
@@ -89,6 +89,42 @@ fetch(url)
     
 
  }
+let showDetails = async(id) => {
+  let url = `https://openapi.programming-hero.com/api/word/${id}`
+    fetch(url)
+    const Response = await fetch(url);
+    const data = await Response.json();
+   showDetails2(data.data);
+};
+let showDetails2 = (posts) => {
+   
+  let detelscontener = document.getElementById("detels_contener");
+   detelscontener.innerHTML = `
+           <div>Mening</div>
+      <div>${posts.word}</div>
+      
+      <div>${posts.pronunciation}</div>
+      <div>${posts.meaning}</div>
+     
+      <br>
+      <span class="btn">sympotam1</span>
+      <span class="btn">sympotam2</span>
+      <span class="btn">sympotam3</span>
+        <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn mx-[400px]">Close</button>
+      </form>
+   
+   `;
+   document.getElementById("my_modal").showModal();
+   
+  
+}
 
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN"; // English
+  window.speechSynthesis.speak(utterance);
+}
 
 
